@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"MapLab • Place Data Explorer","description":"Collect Google Maps search cards and compare raw and cleaned Excel datasets.","version":"1.0.0","action":{"default_title":"Open MapLab"},"background":{"service_worker":"launch.js"},"permissions":["scripting","storage"],"host_permissions":["https://www.google.com/maps/*"]}

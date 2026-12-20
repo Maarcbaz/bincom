@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MapLab | Place data explorer</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><strong><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#0c5851"/><path d="M9 26V16m9 10V8m9 18V12" stroke="#caff94" stroke-width="5"/></svg> MapLab</strong><small>DATA SCIENCE &nbsp; / &nbsp; FIELDWORK</small><button id="demo">Load sample data</button></header>
+<h1>Place data explorer</h1><p>Collect listings from Google Maps, check data quality and export to Excel.</p>
+<section><form><label>Search term and location<input id="query" value="Restaurants in Ikeja, Lagos" required maxlength="180"></label><label>Record limit<input id="limit" type="number" min="1" max="200" value="20" required></label><button class="primary" id="start">Start collection ↗</button><button type="button" id="stop" hidden>Stop</button></form>
+<progress max="20" value="0"></progress><div id="status" role="status">Ready. Keep both tabs open during collection.</div></section>
+<div class="metrics"><article>Raw records<b id="total">0</b></article><article>Clean records<b id="kept">0</b></article><article>Mean rating<b id="avg">—</b></article><article>Missing ratings<b id="missing">0</b></article></div>
+<section><div class="bar"><h2 id="source">Data preview</h2><button id="clear">Clear</button></div>
+<div class="bar"><div><button id="raw">Raw</button> <button id="clean">Cleaned</button></div><button class="primary" id="save" disabled>Download Excel ↓</button></div>
+<p id="note"></p><div class="scroll"><table><thead></thead><tbody></tbody></table></div>
+<div id="empty">Start a search or load the fictional sample to explore the data.</div></section>
+<footer>Each row represents one listing. The mean uses only valid ratings in the cleaned data. Results are a ranked sample and may be incomplete. Check the source before drawing conclusions.</footer>
+</main><script src="excel.js"></script><script src="collector.js"></script><script src="app.js"></script></body></html>
