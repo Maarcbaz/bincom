@@ -1,4 +1,3 @@
-const $=s=>document.querySelector(s);
 const extension=!!globalThis.chrome?.scripting;
 let data={rows:[],title:'Data preview',target:20,sample:false},cleanView=true,run=0;
 const tidy=v=>String(v??'').replace(/[\u200b\uE000-\uF8FF]/g,'').replace(/\s+/g,' ').trim();
@@ -28,6 +27,7 @@ function stats(){
 }
 function draw(){
   const {clean,mean,missing,rows,keys}=stats();
+  renderCampaign(clean);
   $('#source').textContent=data.title;
   $('#total').textContent=data.rows.length;$('#kept').textContent=clean.length;$('#avg').textContent=mean??'—';$('#missing').textContent=missing;
   $('progress').max=data.target;$('progress').value=data.rows.length;
@@ -36,7 +36,7 @@ function draw(){
   $('#note').textContent=cleanView?'Duplicate listings removed. Categories use lowercase. Ratings and review counts are numeric. Missing values stay blank, with unknown categories labelled.':'Original extracted fields with the visible card text. Repeated reads of the same link are skipped.';
   $('#empty').hidden=!!rows.length;
   for(const [tag,items] of [['thead',[keys.map(k=>fields[k])]],['tbody',rows.map(r=>keys.map(k=>r[k]))]]){
-    const block=$(tag);block.replaceChildren();
+    const block=$("#dataset "+tag);block.replaceChildren();
     for(const item of items){
       const tr=block.insertRow();
       for(const v of item){const c=document.createElement(tag==='thead'?'th':'td');c.textContent=v==null||v===''?'—':v;tr.append(c)}
